@@ -1,3 +1,20 @@
+.container{
+  max-width: 500px;
+}
+
+.box{
+  border: 1px solid black;
+  padding: 30px;
+}
+
+.col-12{
+  text-align: left;
+}
+
+.reset-password{
+  display: none;
+}
+
 .App {
   text-align: center;
 }
