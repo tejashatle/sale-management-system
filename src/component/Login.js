@@ -53,14 +53,14 @@ export default function Login({user, dispatch}){
             <p className="text-danger">{error}</p>
             <form>
                 <div className="row text-start">
-                    <label className="form-label">Enter Username:</label>
-                    <input type="text" value={username} className="form-control form-control-sm" onChange={(e) => setUsername(e.target.value)}></input>  
+                    <label className="form-label" htmlFor="username">Enter Username:</label>
+                    <input id="username" type="text" value={username} className="form-control form-control-sm" onChange={(e) => setUsername(e.target.value)}></input>
                 </div>
 
                 <br></br>
                 <div className="row text-start">
-                    <label className="form-label">Enter Password:</label>
-                    <input type="text" value={password} className="form-control form-control-sm" onChange={(e) => setPassword(e.target.value)}></input>
+                    <label className="form-label" htmlFor="password">Enter Password:</label>
+                    <input id="password" type="text" value={password} className="form-control form-control-sm" onChange={(e) => setPassword(e.target.value)}></input>
                 </div>
 
                 <br></br>
