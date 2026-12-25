@@ -36,14 +36,21 @@ function MenuIcon({ name }) {
     );
 }
 
-export default function NavBar({ collapsed, onToggle, onLogout }) {
+export default function NavBar({ user, collapsed, onToggle, onLogout }) {
+    const displayName = user?.fullName || user?.userName || user?.username || "User";
+    const email = user?.email;
+    const userInitial = displayName.trim().charAt(0).toUpperCase() || "U";
+
     return (
-        <nav className="sidebar-nav navbar navbar-dark bg-dark">
+        <nav className="sidebar-nav" aria-label="Main navigation">
             <div className="sidebar-header">
-                <span className="navbar-brand sidebar-brand">Sales Management</span>
+                <div className="sidebar-brand-wrap">
+                    <span className="sidebar-brand-mark" aria-hidden="true">S</span>
+                    <span className="sidebar-brand">Sales Management</span>
+                </div>
                 <button
                     type="button"
-                    className="btn btn-dark sidebar-toggle"
+                    className="sidebar-toggle"
                     aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                     aria-expanded={!collapsed}
                     onClick={onToggle}
@@ -55,33 +62,42 @@ export default function NavBar({ collapsed, onToggle, onLogout }) {
                     </span>
                 </button>
             </div>
-            <ul className="navbar-nav sidebar-menu">
-                {menuItems.map(({ label, to, icon }) => (
-                    <li className="nav-item" key={to}>
-                        <NavLink
-                            to={to}
-                            aria-label={label}
-                            title={label}
-                            className={({ isActive }) => `nav-link sidebar-link ${isActive ? "active" : ""}`}
-                        >
-                            <MenuIcon name={icon} />
-                            <span className="sidebar-label">{label}</span>
-                        </NavLink>
-                    </li>
-                ))}
-                <li className="nav-item sidebar-logout">
-                    <button
-                        type="button"
-                        className="nav-link sidebar-link"
-                        aria-label="Logout"
-                        title="Logout"
-                        onClick={onLogout}
-                    >
-                        <MenuIcon name="logout" />
-                        <span className="sidebar-label">Logout</span>
-                    </button>
-                </li>
-            </ul>
+            <div className="sidebar-section">
+                <ul className="sidebar-menu">
+                    {menuItems.map(({ label, to, icon }) => (
+                        <li key={to}>
+                            <NavLink
+                                to={to}
+                                aria-label={label}
+                                title={label}
+                                className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+                            >
+                                <MenuIcon name={icon} />
+                                <span className="sidebar-label">{label}</span>
+                            </NavLink>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div className="sidebar-user" title={email ? `${displayName} · ${email}` : displayName}>
+                <span className="sidebar-user-avatar" aria-hidden="true">{userInitial}</span>
+                <span className="sidebar-user-info">
+                    <span className="sidebar-user-name">{displayName}</span>
+                    {email && <span className="sidebar-user-email">{email}</span>}
+                </span>
+            </div>
+            <div className="sidebar-logout">
+                <button
+                    type="button"
+                    className="sidebar-link"
+                    aria-label="Logout"
+                    title="Logout"
+                    onClick={onLogout}
+                >
+                    <MenuIcon name="logout" />
+                    <span className="sidebar-label">Logout</span>
+                </button>
+            </div>
         </nav>
     );
 }

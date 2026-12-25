@@ -4,6 +4,7 @@ import AppLayout from "../common/AppLayout";
 export default function Dashboard({user, dispatch, sidebarCollapsed, onToggleSidebar}){
     return (
         <AppLayout
+            user={user}
             dispatch={dispatch}
             sidebarCollapsed={sidebarCollapsed}
             onToggleSidebar={onToggleSidebar}

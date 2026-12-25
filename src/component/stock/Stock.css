@@ -1,0 +1,256 @@
+.stock-page {
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: left;
+}
+
+.stock-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stock-page-title {
+  margin: 0;
+  color: #25242a;
+  font-size: 1.55rem;
+  font-weight: 650;
+}
+
+.stock-new-button,
+.stock-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #242329;
+  border-radius: 0.5rem;
+  background-color: #242329;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.stock-new-button:hover,
+.stock-submit-button:hover {
+  border-color: #44434a;
+  background-color: #44434a;
+}
+
+.stock-new-button span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.stock-table-card {
+  overflow: hidden;
+  border: 1px solid #e8e7eb;
+  border-radius: 0.65rem;
+  background-color: #fff;
+}
+
+.stock-table-scroll {
+  overflow-x: auto;
+}
+
+.stock-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  color: #46454d;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.stock-table th,
+.stock-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eeedf0;
+}
+
+.stock-table th {
+  background-color: #f8f8fa;
+  color: #85848c;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stock-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.stock-empty-state {
+  height: 8rem;
+  color: #85848c;
+  text-align: center;
+}
+
+.stock-modal-backdrop {
+  position: fixed;
+  z-index: 1050;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background-color: rgba(28, 27, 33, 0.45);
+}
+
+.stock-modal {
+  width: min(100%, 560px);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  border: 1px solid #e8e7eb;
+  border-radius: 0.8rem;
+  background-color: #fff;
+  box-shadow: 0 1.25rem 3.5rem rgba(24, 23, 30, 0.2);
+  text-align: left;
+}
+
+.stock-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.85rem;
+  border-bottom: 1px solid #eeedf0;
+}
+
+.stock-modal-header h2 {
+  margin: 0;
+  color: #25242a;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.stock-modal-header p {
+  margin: 0.35rem 0 0;
+  color: #85848c;
+  font-size: 0.85rem;
+}
+
+.stock-modal-close {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #77767e;
+  cursor: pointer;
+}
+
+.stock-modal-close:hover {
+  background-color: #f1f0f3;
+  color: #29282e;
+}
+
+.stock-modal-close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.stock-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding: 1rem 1.25rem;
+}
+
+.stock-form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: #45444b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.stock-form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.stock-form-field input,
+.stock-form-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #dcdbe0;
+  border-radius: 0.45rem;
+  background-color: #fff;
+  color: #29282e;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+.stock-form-field textarea {
+  resize: vertical;
+}
+
+.stock-form-field input:focus,
+.stock-form-field textarea:focus {
+  border-color: #7770a8;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(119, 112, 168, 0.15);
+}
+
+.stock-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0 1.25rem 1rem;
+}
+
+.stock-cancel-button {
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #dcdbe0;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  color: #55545d;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stock-cancel-button:hover {
+  background-color: #f7f7f9;
+}
+
+@media (max-width: 640px) {
+  .stock-page {
+    padding: 1.25rem 1rem;
+  }
+
+  .stock-page-header {
+    align-items: flex-start;
+  }
+
+  .stock-page-title {
+    font-size: 1.3rem;
+  }
+
+  .stock-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stock-form-field-wide {
+    grid-column: auto;
+  }
+}

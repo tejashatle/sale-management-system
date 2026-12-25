@@ -60,7 +60,7 @@ export default function Login({user, dispatch}){
                 <br></br>
                 <div className="row text-start">
                     <label className="form-label" htmlFor="password">Enter Password:</label>
-                    <input id="password" type="text" value={password} className="form-control form-control-sm" onChange={(e) => setPassword(e.target.value)}></input>
+                    <input id="password" type="password" value={password} className="form-control form-control-sm" onChange={(e) => setPassword(e.target.value)}></input>
                 </div>
 
                 <br></br>
