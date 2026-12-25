@@ -116,6 +116,16 @@ test('shows the signed-in user above logout on every app screen', async () => {
 test('adds stock from the modal and keeps it when navigating away', async () => {
   localStorage.setItem('salesManagementUser', JSON.stringify({ username: 'john' }));
   window.history.replaceState({}, '', '/stock');
+  stockApiService.addStock.mockResolvedValue({
+    data: {
+      id: 1,
+      productName: 'Coffee beans',
+      description: 'Medium roast, 1 kg bag',
+      category: 'Beverages',
+      vendorName: 'North Roasters',
+      buyingPrice: 24.5,
+    },
+  });
 
   render(<App />);
 
@@ -142,7 +152,9 @@ test('adds stock from the modal and keeps it when navigating away', async () => 
 
   fireEvent.click(screen.getByRole('button', { name: /Add stock/i }));
 
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  await waitFor(() => {
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
   expect(screen.getByRole('row', {
     name: /Coffee beans.*Medium roast.*Beverages.*North Roasters.*24.50/i,
   })).toBeInTheDocument();
@@ -153,6 +165,26 @@ test('adds stock from the modal and keeps it when navigating away', async () => 
   expect(await screen.findByRole('row', {
     name: /Coffee beans.*Medium roast.*Beverages.*North Roasters.*24.50/i,
   })).toBeInTheDocument();
+});
+
+test('keeps the add-stock form open and shows an error when saving fails', async () => {
+  localStorage.setItem('salesManagementUser', JSON.stringify({ username: 'john' }));
+  window.history.replaceState({}, '', '/stock');
+  stockApiService.addStock.mockRejectedValueOnce(new Error('Network Error'));
+
+  render(<App />);
+
+  await screen.findByRole('heading', { name: /Main Stock Area/i });
+  fireEvent.click(screen.getByRole('button', { name: /New stock/i }));
+  fireEvent.change(screen.getByLabelText(/Product name/i), { target: { value: 'Coffee beans' } });
+  fireEvent.change(screen.getByLabelText(/Category/i), { target: { value: 'Beverages' } });
+  fireEvent.change(screen.getByLabelText(/Description/i), { target: { value: 'Medium roast' } });
+  fireEvent.change(screen.getByLabelText(/Vendor name/i), { target: { value: 'North Roasters' } });
+  fireEvent.change(screen.getByLabelText(/Buying price/i), { target: { value: '24.5' } });
+  fireEvent.click(screen.getByRole('button', { name: /Add stock/i }));
+
+  expect(await screen.findByRole('alert')).toHaveTextContent(/Unable to add product/i);
+  expect(screen.getByRole('dialog', { name: /Add stock/i })).toBeInTheDocument();
 });
 
 test('saves stock with the signed-in user association', async () => {

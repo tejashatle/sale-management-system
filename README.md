@@ -14,6 +14,12 @@ Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
 
+### Backend API
+
+During local development, requests to `/product` are proxied to `http://localhost:8080`.
+Start the backend before adding products. If the frontend is deployed separately, configure
+the backend or deployment proxy to allow requests from the frontend's origin.
+
 ### `npm test`
 
 Launches the test runner in the interactive watch mode.\

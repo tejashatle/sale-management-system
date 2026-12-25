@@ -34,6 +34,8 @@ export default function Stock({ user, dispatch, sidebarCollapsed, onToggleSideba
     const [stockItems, setStockItems] = useState(getInitialStockItems);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [formData, setFormData] = useState(emptyForm);
+    const [submissionError, setSubmissionError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     useEffect(() => {
         localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stockItems));
@@ -42,6 +44,7 @@ export default function Stock({ user, dispatch, sidebarCollapsed, onToggleSideba
     const closeModal = () => {
         setIsModalOpen(false);
         setFormData(emptyForm);
+        setSubmissionError("");
     };
 
     const handleModalKeyDown = (event) => {
@@ -52,28 +55,34 @@ export default function Stock({ user, dispatch, sidebarCollapsed, onToggleSideba
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        // setStockItems((items) => [
-        //     ...items,
-        //     {
-        //         ...formData,
-        //         id: `${Date.now()}-${Math.random()}`,
-        //         buyingPrice: Number(formData.buyingPrice),
-        //     },
-        // ]);
+        setSubmissionError("");
+        setIsSubmitting(true);
 
-        try{
-            const response = await stockApiService.addStock({
+        try {
+            const userId = user.userId ?? user.id;
+            const product = {
                 ...formData,
-                user: user.userId,
+                ...(userId != null ? { user: { userId: userId } } : {}),
+            };
+            const response = await stockApiService.addStock(product);
+            const savedProduct = {
+                ...product,
+                ...response.data,
+                id: response.data?.id ?? `${Date.now()}`,
+                buyingPrice: Number(response.data?.buyingPrice ?? formData.buyingPrice),
+            };
+            setStockItems((items) => [savedProduct, ...items]);
+            dispatch({
+                type: "ADD_STOCK",
+                payload: savedProduct,
             });
-                dispatch({
-                    type: "ADD_STOCK",
-                    payload: response.data
-                })
+            closeModal();
         } catch (error) {
             console.error('Failed to add product:', error);
+            setSubmissionError("Unable to add product. Check the backend connection and try again.");
+        } finally {
+            setIsSubmitting(false);
         }
-        closeModal();
     };
 
     return (
@@ -166,6 +175,7 @@ export default function Stock({ user, dispatch, sidebarCollapsed, onToggleSideba
                         </header>
 
                         <form onSubmit={handleSubmit}>
+                            {submissionError && <p className="stock-form-error" role="alert">{submissionError}</p>}
                             <div className="stock-form-grid">
                                 <label className="stock-form-field" htmlFor="stock-product-name">
                                     Product name
@@ -247,11 +257,11 @@ export default function Stock({ user, dispatch, sidebarCollapsed, onToggleSideba
                             </div>
 
                             <footer className="stock-modal-actions">
-                                <button type="button" className="stock-cancel-button" onClick={closeModal}>
+                                <button type="button" className="stock-cancel-button" onClick={closeModal} disabled={isSubmitting}>
                                     Cancel
                                 </button>
-                                <button type="submit" className="stock-submit-button">
-                                    Add stock
+                                <button type="submit" className="stock-submit-button" disabled={isSubmitting}>
+                                    {isSubmitting ? "Adding..." : "Add stock"}
                                 </button>
                             </footer>
                         </form>

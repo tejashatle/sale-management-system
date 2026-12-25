@@ -171,6 +171,12 @@
   padding: 1rem 1.25rem;
 }
 
+.stock-form-error {
+  margin: 1rem 1.25rem 0;
+  color: #b42318;
+  font-size: 0.85rem;
+}
+
 .stock-form-field {
   display: flex;
   min-width: 0;

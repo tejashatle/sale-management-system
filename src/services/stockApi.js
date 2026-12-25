@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const STOCK_API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/product';
+const STOCK_API_BASE_URL = process.env.REACT_APP_API_URL || '/product';
 
 const stockApi = axios.create({
   baseURL: STOCK_API_BASE_URL,
@@ -22,7 +22,7 @@ export const stockApiService = {
 
     getAllStock: () => stockApi.get('/products'),
 
-    addStock: (stock) => stockApi.post('./addProduct', stock),
+    addStock: (stock) => stockApi.post('/addProduct', stock),
 
     updateStock: (id, stock) => stockApi.put(`${id}`, stock),
 
